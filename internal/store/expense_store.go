@@ -16,7 +16,8 @@ func (s *MemoryStore) GetExpense(id string) (*model.Expense, error) {
 	if !ok {
 		return nil, ErrNotFound
 	}
-	return e, nil
+	copy := *e
+	return &copy, nil
 }
 
 func (s *MemoryStore) ListExpenses() []*model.Expense {
@@ -24,7 +25,8 @@ func (s *MemoryStore) ListExpenses() []*model.Expense {
 	defer s.mu.RUnlock()
 	list := make([]*model.Expense, 0, len(s.expenses))
 	for _, e := range s.expenses {
-		list = append(list, e)
+		copy := *e
+		list = append(list, &copy)
 	}
 	return list
 }

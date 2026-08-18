@@ -16,7 +16,8 @@ func (s *MemoryStore) GetReceipt(id string) (*model.Receipt, error) {
 	if !ok {
 		return nil, ErrNotFound
 	}
-	return r, nil
+	copy := *r
+	return &copy, nil
 }
 
 func (s *MemoryStore) ListReceipts() []*model.Receipt {
@@ -24,7 +25,8 @@ func (s *MemoryStore) ListReceipts() []*model.Receipt {
 	defer s.mu.RUnlock()
 	list := make([]*model.Receipt, 0, len(s.receipts))
 	for _, r := range s.receipts {
-		list = append(list, r)
+		copy := *r
+		list = append(list, &copy)
 	}
 	return list
 }
@@ -55,7 +57,8 @@ func (s *MemoryStore) ListReceiptsByExpense(expenseID string) []*model.Receipt {
 	list := make([]*model.Receipt, 0)
 	for _, r := range s.receipts {
 		if r.ExpenseID == expenseID {
-			list = append(list, r)
+			copy := *r
+			list = append(list, &copy)
 		}
 	}
 	return list

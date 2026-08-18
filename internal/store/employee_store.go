@@ -16,7 +16,8 @@ func (s *MemoryStore) GetEmployee(id string) (*model.Employee, error) {
 	if !ok {
 		return nil, ErrNotFound
 	}
-	return e, nil
+	copy := *e
+	return &copy, nil
 }
 
 func (s *MemoryStore) ListEmployees() []*model.Employee {
@@ -24,7 +25,8 @@ func (s *MemoryStore) ListEmployees() []*model.Employee {
 	defer s.mu.RUnlock()
 	list := make([]*model.Employee, 0, len(s.employees))
 	for _, e := range s.employees {
-		list = append(list, e)
+		copy := *e
+		list = append(list, &copy)
 	}
 	return list
 }

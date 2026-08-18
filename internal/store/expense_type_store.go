@@ -21,7 +21,8 @@ func (s *MemoryStore) GetExpenseType(id string) (*model.ExpenseType, error) {
 	if !ok {
 		return nil, ErrNotFound
 	}
-	return et, nil
+	copy := *et
+	return &copy, nil
 }
 
 func (s *MemoryStore) ListExpenseTypes() []*model.ExpenseType {
@@ -29,7 +30,8 @@ func (s *MemoryStore) ListExpenseTypes() []*model.ExpenseType {
 	defer s.mu.RUnlock()
 	list := make([]*model.ExpenseType, 0, len(s.expenseTypes))
 	for _, et := range s.expenseTypes {
-		list = append(list, et)
+		copy := *et
+		list = append(list, &copy)
 	}
 	return list
 }

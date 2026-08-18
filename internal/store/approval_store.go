@@ -16,7 +16,8 @@ func (s *MemoryStore) GetApproval(id string) (*model.Approval, error) {
 	if !ok {
 		return nil, ErrNotFound
 	}
-	return a, nil
+	copy := *a
+	return &copy, nil
 }
 
 func (s *MemoryStore) ListApprovals() []*model.Approval {
@@ -24,7 +25,8 @@ func (s *MemoryStore) ListApprovals() []*model.Approval {
 	defer s.mu.RUnlock()
 	list := make([]*model.Approval, 0, len(s.approvals))
 	for _, a := range s.approvals {
-		list = append(list, a)
+		copy := *a
+		list = append(list, &copy)
 	}
 	return list
 }
@@ -35,7 +37,8 @@ func (s *MemoryStore) ListApprovalsByExpense(expenseID string) []*model.Approval
 	list := make([]*model.Approval, 0)
 	for _, a := range s.approvals {
 		if a.ExpenseID == expenseID {
-			list = append(list, a)
+			copy := *a
+			list = append(list, &copy)
 		}
 	}
 	return list
