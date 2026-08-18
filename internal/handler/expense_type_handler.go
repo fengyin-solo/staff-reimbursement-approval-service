@@ -1,6 +1,7 @@
 package handler
 
 import (
+	"fmt"
 	"net/http"
 
 	"reimbursement/internal/model"
@@ -55,7 +56,7 @@ func (s *Server) getExpenseType(w http.ResponseWriter, r *http.Request) {
 	id := r.PathValue("id")
 	et, err := s.svc.GetExpenseType(id)
 	if err != nil {
-		writeServiceError(w, err)
+		writeServiceError(w, fmt.Errorf("read expense type %q: %v", id, err))
 		return
 	}
 	httpx.OK(w, et)

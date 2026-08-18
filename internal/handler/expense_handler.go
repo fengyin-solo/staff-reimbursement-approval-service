@@ -1,6 +1,7 @@
 package handler
 
 import (
+	"fmt"
 	"net/http"
 
 	"reimbursement/internal/model"
@@ -65,7 +66,7 @@ func (s *Server) getExpense(w http.ResponseWriter, r *http.Request) {
 	id := r.PathValue("id")
 	exp, err := s.svc.GetExpense(id)
 	if err != nil {
-		writeServiceError(w, err)
+		writeServiceError(w, fmt.Errorf("read expense %q: %v", id, err))
 		return
 	}
 	httpx.OK(w, exp)

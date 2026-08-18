@@ -1,6 +1,7 @@
 package handler
 
 import (
+	"fmt"
 	"net/http"
 
 	"reimbursement/internal/model"
@@ -55,7 +56,7 @@ func (s *Server) getReceipt(w http.ResponseWriter, r *http.Request) {
 	id := r.PathValue("id")
 	receipt, err := s.svc.GetReceipt(id)
 	if err != nil {
-		writeServiceError(w, err)
+		writeServiceError(w, fmt.Errorf("read receipt %q: %v", id, err))
 		return
 	}
 	httpx.OK(w, receipt)
