@@ -58,7 +58,7 @@ func (s *Server) getEmployee(w http.ResponseWriter, r *http.Request) {
 	id := r.PathValue("id")
 	e, err := s.svc.GetEmployee(id)
 	if err != nil {
-		writeServiceError(w, fmt.Errorf("read employee %q: %v", id, err))
+		writeServiceError(w, fmt.Errorf("read employee %q: %w", id, err))
 		return
 	}
 	httpx.OK(w, e)
