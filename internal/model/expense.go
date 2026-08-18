@@ -29,14 +29,14 @@ func CanTransition(from, to string) bool {
 }
 
 type Expense struct {
-	ID        string    `json:"id"`
-	EmployeeID string   `json:"employee_id"`
-	TypeID    string    `json:"type_id"`
-	Amount    int64     `json:"amount"`
-	Reason    string    `json:"reason"`
-	Status    string    `json:"status"`
-	CreatedAt time.Time `json:"created_at"`
-	UpdatedAt time.Time `json:"updated_at"`
+	ID         string    `json:"id"`
+	EmployeeID string    `json:"employee_id"`
+	TypeID     string    `json:"type_id"`
+	Amount     int64     `json:"amount"`
+	Reason     string    `json:"reason"`
+	Status     string    `json:"status"`
+	CreatedAt  time.Time `json:"created_at"`
+	UpdatedAt  time.Time `json:"updated_at"`
 }
 
 func (e *Expense) Validate() error {

@@ -7,12 +7,12 @@ import (
 )
 
 type MemoryStore struct {
-	mu            sync.RWMutex
-	employees     map[string]*model.Employee
-	expenseTypes  map[string]*model.ExpenseType
-	expenses      map[string]*model.Expense
-	receipts      map[string]*model.Receipt
-	approvals     map[string]*model.Approval
+	mu           sync.RWMutex
+	employees    map[string]*model.Employee
+	expenseTypes map[string]*model.ExpenseType
+	expenses     map[string]*model.Expense
+	receipts     map[string]*model.Receipt
+	approvals    map[string]*model.Approval
 }
 
 func NewMemoryStore() *MemoryStore {

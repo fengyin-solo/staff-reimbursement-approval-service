@@ -70,7 +70,7 @@ func TestUpdateAndDeleteEmployee(t *testing.T) {
 	w := httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
 	var createResp struct {
-		Code int               `json:"code"`
+		Code int            `json:"code"`
 		Data model.Employee `json:"data"`
 	}
 	json.Unmarshal(w.Body.Bytes(), &createResp)
@@ -111,7 +111,7 @@ func TestListEmployeesPagination(t *testing.T) {
 	var resp struct {
 		Code int `json:"code"`
 		Data struct {
-			Items []model.Employee `json:"items"`
+			Items      []model.Employee `json:"items"`
 			Pagination struct {
 				Total int `json:"total"`
 			} `json:"pagination"`
@@ -262,7 +262,9 @@ func TestReceiptHandler(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	w := httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
-	var empResp struct{ Data model.Employee `json:"data"` }
+	var empResp struct {
+		Data model.Employee `json:"data"`
+	}
 	json.Unmarshal(w.Body.Bytes(), &empResp)
 	empID := empResp.Data.ID
 
@@ -270,7 +272,9 @@ func TestReceiptHandler(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	w = httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
-	var etResp struct{ Data model.ExpenseType `json:"data"` }
+	var etResp struct {
+		Data model.ExpenseType `json:"data"`
+	}
 	json.Unmarshal(w.Body.Bytes(), &etResp)
 	etID := etResp.Data.ID
 
@@ -278,7 +282,9 @@ func TestReceiptHandler(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	w = httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
-	var expResp struct{ Data model.Expense `json:"data"` }
+	var expResp struct {
+		Data model.Expense `json:"data"`
+	}
 	json.Unmarshal(w.Body.Bytes(), &expResp)
 	expID := expResp.Data.ID
 
@@ -317,7 +323,9 @@ func TestGetExpenseTimelineHandler(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	w := httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
-	var empResp struct{ Data model.Employee `json:"data"` }
+	var empResp struct {
+		Data model.Employee `json:"data"`
+	}
 	json.Unmarshal(w.Body.Bytes(), &empResp)
 	empID := empResp.Data.ID
 
@@ -325,7 +333,9 @@ func TestGetExpenseTimelineHandler(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	w = httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
-	var etResp struct{ Data model.ExpenseType `json:"data"` }
+	var etResp struct {
+		Data model.ExpenseType `json:"data"`
+	}
 	json.Unmarshal(w.Body.Bytes(), &etResp)
 	etID := etResp.Data.ID
 
@@ -333,7 +343,9 @@ func TestGetExpenseTimelineHandler(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	w = httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
-	var expResp struct{ Data model.Expense `json:"data"` }
+	var expResp struct {
+		Data model.Expense `json:"data"`
+	}
 	json.Unmarshal(w.Body.Bytes(), &expResp)
 	expID := expResp.Data.ID
 
@@ -356,7 +368,9 @@ func TestBatchSubmitHandler(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	w := httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
-	var empResp struct{ Data model.Employee `json:"data"` }
+	var empResp struct {
+		Data model.Employee `json:"data"`
+	}
 	json.Unmarshal(w.Body.Bytes(), &empResp)
 	empID := empResp.Data.ID
 
@@ -364,7 +378,9 @@ func TestBatchSubmitHandler(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	w = httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
-	var etResp struct{ Data model.ExpenseType `json:"data"` }
+	var etResp struct {
+		Data model.ExpenseType `json:"data"`
+	}
 	json.Unmarshal(w.Body.Bytes(), &etResp)
 	etID := etResp.Data.ID
 
@@ -373,14 +389,18 @@ func TestBatchSubmitHandler(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	w = httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
-	var exp1Resp struct{ Data model.Expense `json:"data"` }
+	var exp1Resp struct {
+		Data model.Expense `json:"data"`
+	}
 	json.Unmarshal(w.Body.Bytes(), &exp1Resp)
 
 	req = httptest.NewRequest(http.MethodPost, "/api/expenses", bytes.NewBufferString(`{"employee_id":"`+empID+`","type_id":"`+etID+`","amount":2000,"reason":"b"}`))
 	req.Header.Set("Content-Type", "application/json")
 	w = httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
-	var exp2Resp struct{ Data model.Expense `json:"data"` }
+	var exp2Resp struct {
+		Data model.Expense `json:"data"`
+	}
 	json.Unmarshal(w.Body.Bytes(), &exp2Resp)
 
 	body := `{"ids":["` + exp1Resp.Data.ID + `","` + exp2Resp.Data.ID + `"],"approver_id":"` + empID + `"}`
@@ -409,7 +429,7 @@ func TestEmployeeFilterHandler(t *testing.T) {
 	}
 	var resp struct {
 		Data struct {
-			Items []model.Employee `json:"items"`
+			Items      []model.Employee `json:"items"`
 			Pagination struct {
 				Total int `json:"total"`
 			} `json:"pagination"`
@@ -427,7 +447,9 @@ func TestExpenseFilterHandler(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	w := httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
-	var empResp struct{ Data model.Employee `json:"data"` }
+	var empResp struct {
+		Data model.Employee `json:"data"`
+	}
 	json.Unmarshal(w.Body.Bytes(), &empResp)
 	empID := empResp.Data.ID
 
@@ -435,7 +457,9 @@ func TestExpenseFilterHandler(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	w = httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
-	var etResp struct{ Data model.ExpenseType `json:"data"` }
+	var etResp struct {
+		Data model.ExpenseType `json:"data"`
+	}
 	json.Unmarshal(w.Body.Bytes(), &etResp)
 	etID := etResp.Data.ID
 
@@ -489,7 +513,9 @@ func TestDeleteExpenseHandler(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	w := httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
-	var empResp struct{ Data model.Employee `json:"data"` }
+	var empResp struct {
+		Data model.Employee `json:"data"`
+	}
 	json.Unmarshal(w.Body.Bytes(), &empResp)
 	empID := empResp.Data.ID
 
@@ -497,7 +523,9 @@ func TestDeleteExpenseHandler(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	w = httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
-	var etResp struct{ Data model.ExpenseType `json:"data"` }
+	var etResp struct {
+		Data model.ExpenseType `json:"data"`
+	}
 	json.Unmarshal(w.Body.Bytes(), &etResp)
 	etID := etResp.Data.ID
 
@@ -505,7 +533,9 @@ func TestDeleteExpenseHandler(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	w = httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
-	var expResp struct{ Data model.Expense `json:"data"` }
+	var expResp struct {
+		Data model.Expense `json:"data"`
+	}
 	json.Unmarshal(w.Body.Bytes(), &expResp)
 	expID := expResp.Data.ID
 
@@ -530,7 +560,9 @@ func TestRejectExpenseHandler(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	w := httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
-	var empResp struct{ Data model.Employee `json:"data"` }
+	var empResp struct {
+		Data model.Employee `json:"data"`
+	}
 	json.Unmarshal(w.Body.Bytes(), &empResp)
 	empID := empResp.Data.ID
 
@@ -538,7 +570,9 @@ func TestRejectExpenseHandler(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	w = httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
-	var etResp struct{ Data model.ExpenseType `json:"data"` }
+	var etResp struct {
+		Data model.ExpenseType `json:"data"`
+	}
 	json.Unmarshal(w.Body.Bytes(), &etResp)
 	etID := etResp.Data.ID
 
@@ -546,7 +580,9 @@ func TestRejectExpenseHandler(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	w = httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
-	var expResp struct{ Data model.Expense `json:"data"` }
+	var expResp struct {
+		Data model.Expense `json:"data"`
+	}
 	json.Unmarshal(w.Body.Bytes(), &expResp)
 	expID := expResp.Data.ID
 
@@ -570,7 +606,9 @@ func TestGetReceiptHandler(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	w := httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
-	var empResp struct{ Data model.Employee `json:"data"` }
+	var empResp struct {
+		Data model.Employee `json:"data"`
+	}
 	json.Unmarshal(w.Body.Bytes(), &empResp)
 	empID := empResp.Data.ID
 
@@ -578,7 +616,9 @@ func TestGetReceiptHandler(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	w = httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
-	var etResp struct{ Data model.ExpenseType `json:"data"` }
+	var etResp struct {
+		Data model.ExpenseType `json:"data"`
+	}
 	json.Unmarshal(w.Body.Bytes(), &etResp)
 	etID := etResp.Data.ID
 
@@ -586,7 +626,9 @@ func TestGetReceiptHandler(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	w = httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
-	var expResp struct{ Data model.Expense `json:"data"` }
+	var expResp struct {
+		Data model.Expense `json:"data"`
+	}
 	json.Unmarshal(w.Body.Bytes(), &expResp)
 	expID := expResp.Data.ID
 
@@ -594,7 +636,9 @@ func TestGetReceiptHandler(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	w = httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
-	var rResp struct{ Data model.Receipt `json:"data"` }
+	var rResp struct {
+		Data model.Receipt `json:"data"`
+	}
 	json.Unmarshal(w.Body.Bytes(), &rResp)
 	rID := rResp.Data.ID
 
@@ -612,7 +656,9 @@ func TestGetApprovalHandler(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	w := httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
-	var empResp struct{ Data model.Employee `json:"data"` }
+	var empResp struct {
+		Data model.Employee `json:"data"`
+	}
 	json.Unmarshal(w.Body.Bytes(), &empResp)
 	empID := empResp.Data.ID
 
@@ -620,7 +666,9 @@ func TestGetApprovalHandler(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	w = httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
-	var etResp struct{ Data model.ExpenseType `json:"data"` }
+	var etResp struct {
+		Data model.ExpenseType `json:"data"`
+	}
 	json.Unmarshal(w.Body.Bytes(), &etResp)
 	etID := etResp.Data.ID
 
@@ -628,7 +676,9 @@ func TestGetApprovalHandler(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	w = httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
-	var expResp struct{ Data model.Expense `json:"data"` }
+	var expResp struct {
+		Data model.Expense `json:"data"`
+	}
 	json.Unmarshal(w.Body.Bytes(), &expResp)
 	expID := expResp.Data.ID
 
@@ -651,7 +701,9 @@ func TestGetEmployeeStatsHandler(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	w := httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
-	var empResp struct{ Data model.Employee `json:"data"` }
+	var empResp struct {
+		Data model.Employee `json:"data"`
+	}
 	json.Unmarshal(w.Body.Bytes(), &empResp)
 	empID := empResp.Data.ID
 
@@ -679,7 +731,9 @@ func TestUpdateReceiptHandler(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	w := httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
-	var empResp struct{ Data model.Employee `json:"data"` }
+	var empResp struct {
+		Data model.Employee `json:"data"`
+	}
 	json.Unmarshal(w.Body.Bytes(), &empResp)
 	empID := empResp.Data.ID
 
@@ -687,7 +741,9 @@ func TestUpdateReceiptHandler(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	w = httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
-	var etResp struct{ Data model.ExpenseType `json:"data"` }
+	var etResp struct {
+		Data model.ExpenseType `json:"data"`
+	}
 	json.Unmarshal(w.Body.Bytes(), &etResp)
 	etID := etResp.Data.ID
 
@@ -695,7 +751,9 @@ func TestUpdateReceiptHandler(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	w = httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
-	var expResp struct{ Data model.Expense `json:"data"` }
+	var expResp struct {
+		Data model.Expense `json:"data"`
+	}
 	json.Unmarshal(w.Body.Bytes(), &expResp)
 	expID := expResp.Data.ID
 
@@ -703,7 +761,9 @@ func TestUpdateReceiptHandler(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	w = httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
-	var rResp struct{ Data model.Receipt `json:"data"` }
+	var rResp struct {
+		Data model.Receipt `json:"data"`
+	}
 	json.Unmarshal(w.Body.Bytes(), &rResp)
 	rID := rResp.Data.ID
 
@@ -722,7 +782,9 @@ func TestDeleteReceiptHandler(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	w := httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
-	var empResp struct{ Data model.Employee `json:"data"` }
+	var empResp struct {
+		Data model.Employee `json:"data"`
+	}
 	json.Unmarshal(w.Body.Bytes(), &empResp)
 	empID := empResp.Data.ID
 
@@ -730,7 +792,9 @@ func TestDeleteReceiptHandler(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	w = httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
-	var etResp struct{ Data model.ExpenseType `json:"data"` }
+	var etResp struct {
+		Data model.ExpenseType `json:"data"`
+	}
 	json.Unmarshal(w.Body.Bytes(), &etResp)
 	etID := etResp.Data.ID
 
@@ -738,7 +802,9 @@ func TestDeleteReceiptHandler(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	w = httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
-	var expResp struct{ Data model.Expense `json:"data"` }
+	var expResp struct {
+		Data model.Expense `json:"data"`
+	}
 	json.Unmarshal(w.Body.Bytes(), &expResp)
 	expID := expResp.Data.ID
 
@@ -746,7 +812,9 @@ func TestDeleteReceiptHandler(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	w = httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
-	var rResp struct{ Data model.Receipt `json:"data"` }
+	var rResp struct {
+		Data model.Receipt `json:"data"`
+	}
 	json.Unmarshal(w.Body.Bytes(), &rResp)
 	rID := rResp.Data.ID
 
@@ -764,7 +832,9 @@ func TestUpdateExpenseTypeHandler(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	w := httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
-	var etResp struct{ Data model.ExpenseType `json:"data"` }
+	var etResp struct {
+		Data model.ExpenseType `json:"data"`
+	}
 	json.Unmarshal(w.Body.Bytes(), &etResp)
 	etID := etResp.Data.ID
 
@@ -783,7 +853,9 @@ func TestDeleteExpenseTypeHandler(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	w := httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
-	var etResp struct{ Data model.ExpenseType `json:"data"` }
+	var etResp struct {
+		Data model.ExpenseType `json:"data"`
+	}
 	json.Unmarshal(w.Body.Bytes(), &etResp)
 	etID := etResp.Data.ID
 
@@ -801,7 +873,9 @@ func TestBatchDeleteHandler(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	w := httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
-	var empResp struct{ Data model.Employee `json:"data"` }
+	var empResp struct {
+		Data model.Employee `json:"data"`
+	}
 	json.Unmarshal(w.Body.Bytes(), &empResp)
 	empID := empResp.Data.ID
 
@@ -809,7 +883,9 @@ func TestBatchDeleteHandler(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	w = httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
-	var etResp struct{ Data model.ExpenseType `json:"data"` }
+	var etResp struct {
+		Data model.ExpenseType `json:"data"`
+	}
 	json.Unmarshal(w.Body.Bytes(), &etResp)
 	etID := etResp.Data.ID
 
@@ -817,14 +893,18 @@ func TestBatchDeleteHandler(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	w = httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
-	var exp1Resp struct{ Data model.Expense `json:"data"` }
+	var exp1Resp struct {
+		Data model.Expense `json:"data"`
+	}
 	json.Unmarshal(w.Body.Bytes(), &exp1Resp)
 
 	req = httptest.NewRequest(http.MethodPost, "/api/expenses", bytes.NewBufferString(`{"employee_id":"`+empID+`","type_id":"`+etID+`","amount":2000,"reason":"b"}`))
 	req.Header.Set("Content-Type", "application/json")
 	w = httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
-	var exp2Resp struct{ Data model.Expense `json:"data"` }
+	var exp2Resp struct {
+		Data model.Expense `json:"data"`
+	}
 	json.Unmarshal(w.Body.Bytes(), &exp2Resp)
 
 	body := `{"ids":["` + exp1Resp.Data.ID + `","` + exp2Resp.Data.ID + `"]}`
@@ -854,7 +934,9 @@ func TestUpdateExpenseHandler(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	w := httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
-	var empResp struct{ Data model.Employee `json:"data"` }
+	var empResp struct {
+		Data model.Employee `json:"data"`
+	}
 	json.Unmarshal(w.Body.Bytes(), &empResp)
 	empID := empResp.Data.ID
 
@@ -862,7 +944,9 @@ func TestUpdateExpenseHandler(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	w = httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
-	var etResp struct{ Data model.ExpenseType `json:"data"` }
+	var etResp struct {
+		Data model.ExpenseType `json:"data"`
+	}
 	json.Unmarshal(w.Body.Bytes(), &etResp)
 	etID := etResp.Data.ID
 
@@ -870,7 +954,9 @@ func TestUpdateExpenseHandler(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	w = httptest.NewRecorder()
 	srv.Routes().ServeHTTP(w, req)
-	var expResp struct{ Data model.Expense `json:"data"` }
+	var expResp struct {
+		Data model.Expense `json:"data"`
+	}
 	json.Unmarshal(w.Body.Bytes(), &expResp)
 	expID := expResp.Data.ID
 
